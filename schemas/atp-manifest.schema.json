@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digiwebscape.com/schemas/atp-manifest-v1.json",
+  "title": "ATP Manifest",
+  "description": "Agent Transaction Protocol (ATP/1.0) Discovery Manifest at /.well-known/atp.json",
+  "type": "object",
+  "required": [
+    "atp_version",
+    "name",
+    "canonical_url",
+    "endpoints",
+    "reservation_ttl_seconds",
+    "currency"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "atp_version": {
+      "type": "string",
+      "enum": ["1.0", "ATP/1.0"]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "documentation": {
+      "type": "string",
+      "format": "uri"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "reservation_ttl_seconds": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600
+    },
+    "endpoints": {
+      "type": "object",
+      "required": ["inventory", "reserve"],
+      "properties": {
+        "catalog": { "type": "string", "format": "uri" },
+        "inventory": { "type": "string", "format": "uri" },
+        "reserve": { "type": "string", "format": "uri" },
+        "quote": { "type": "string", "format": "uri" },
+        "status": { "type": "string" },
+        "complete": { "type": "string" },
+        "cancel": { "type": "string" },
+        "subscriptions": { "type": "string", "format": "uri" }
+      },
+      "additionalProperties": false
+    },
+    "settlement": {
+      "type": "object",
+      "properties": {
+        "payment_architecture": { "type": "string" },
+        "currency_settlement": { "type": "string" },
+        "idempotency_required": { "type": "boolean" }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "zero_cookie_checkout": { "type": "boolean" },
+        "rfc_9309_crawler_friendly": { "type": "boolean" },
+        "operator": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

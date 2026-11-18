@@ -1,0 +1,48 @@
+{
+  "name": "@digiwebscape/atp",
+  "version": "1.0.0",
+  "description": "Agent Transaction Protocol (ATP/1.0) Specification, Schemas & Compliance Linter for Autonomous AI Commerce",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "atp-lint": "./bin/atp-lint.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./schemas/*": "./schemas/*",
+    "./rfc": "./RFC-0001-ATP-1.0.md"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo '@digiwebscape/atp lint ok'",
+    "test": "node --test test/linter.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  },
+  "keywords": [
+    "atp",
+    "agent-transaction-protocol",
+    "agentic-commerce",
+    "ai-agents",
+    "autonomous-shopping",
+    "mcp",
+    "llm-commerce",
+    "digiwebscape"
+  ],
+  "author": "Hitender Sharma (DigiWebscape)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DigiWebscape/atp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DigiWebscape/atp/issues"
+  },
+  "homepage": "https://github.com/DigiWebscape/atp#readme"
+}

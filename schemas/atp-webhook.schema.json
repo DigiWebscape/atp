@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digiwebscape.com/schemas/atp-webhook-v1.json",
+  "title": "ATP Webhook Event",
+  "description": "Agent Transaction Protocol (ATP/1.0) Outbound Machine Webhook Payload Schema",
+  "type": "object",
+  "required": [
+    "id",
+    "event",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "event": {
+      "type": "string",
+      "enum": [
+        "atp.order.created",
+        "atp.order.reserved",
+        "atp.order.completed",
+        "atp.order.cancelled",
+        "atp.subscription.created",
+        "atp.subscription.cancelled",
+        "atp.subscription.renewed"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "tenant_id": { "type": "string" },
+    "data": {
+      "type": "object",
+      "required": ["currency", "total_cents"],
+      "properties": {
+        "order_id": { "type": "string" },
+        "reservation_id": { "type": "string" },
+        "status": { "type": "string" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "total_cents": { "type": "integer", "minimum": 0 },
+        "customer_email": { "type": "string" },
+        "license_key": { "type": "string" },
+        "subscription_id": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}
