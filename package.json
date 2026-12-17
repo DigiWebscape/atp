@@ -16,6 +16,15 @@
     "./schemas/*": "./schemas/*",
     "./rfc": "./RFC-0001-ATP-1.0.md"
   },
+  "files": [
+    "bin",
+    "dist",
+    "schemas",
+    "RFC-0001-ATP-1.0.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
